@@ -1,0 +1,138 @@
+{
+  "definition": {
+    "horizon_days": 90,
+    "train_cutoff": "2010-09-09",
+    "test_cutoff": "2011-09-09"
+  },
+  "datasets": {
+    "train_customers": 3329,
+    "train_churn_rate": 0.421147491739261,
+    "test_customers": 4304,
+    "test_churn_rate": 0.49535315985130113
+  },
+  "cross_validation": [
+    {
+      "Modèle": "Régression logistique",
+      "ROC AUC (CV)": "0.735 ± 0.009",
+      "PR AUC (CV)": "0.621 ± 0.020",
+      "F1 (CV)": "0.656 ± 0.010"
+    },
+    {
+      "Modèle": "Forêt aléatoire",
+      "ROC AUC (CV)": "0.723 ± 0.011",
+      "PR AUC (CV)": "0.614 ± 0.014",
+      "F1 (CV)": "0.632 ± 0.014"
+    },
+    {
+      "Modèle": "XGBoost",
+      "ROC AUC (CV)": "0.720 ± 0.012",
+      "PR AUC (CV)": "0.609 ± 0.016",
+      "F1 (CV)": "0.635 ± 0.013"
+    },
+    {
+      "Modèle": "SVM (RBF)",
+      "ROC AUC (CV)": "0.718 ± 0.013",
+      "PR AUC (CV)": "0.592 ± 0.025",
+      "F1 (CV)": "0.621 ± 0.011"
+    },
+    {
+      "Modèle": "Arbre de décision",
+      "ROC AUC (CV)": "0.716 ± 0.013",
+      "PR AUC (CV)": "0.592 ± 0.016",
+      "F1 (CV)": "0.640 ± 0.022"
+    }
+  ],
+  "tuning": [
+    {
+      "Modèle": "Régression logistique",
+      "Meilleurs paramètres": {
+        "logisticregression__C": "10"
+      },
+      "ROC AUC (CV) avant": 0.735073497993797,
+      "ROC AUC (CV) après": 0.7350922348827658
+    },
+    {
+      "Modèle": "Forêt aléatoire",
+      "Meilleurs paramètres": {
+        "max_depth": "6",
+        "max_features": "0.5",
+        "min_samples_leaf": "20"
+      },
+      "ROC AUC (CV) avant": 0.7229142634643819,
+      "ROC AUC (CV) après": 0.7344211372786569
+    }
+  ],
+  "final_model": "Régression logistique",
+  "thresholds": {
+    "f1": 0.4713845103320592,
+    "business_precision_0.6": 0.5438825720691325
+  },
+  "results_test": [
+    {
+      "Modèle": "Référence (classe majoritaire)",
+      "ROC AUC (CV)": 0.5,
+      "ROC AUC (test)": 0.5,
+      "PR AUC (test)": 0.4954,
+      "Accuracy (test)": 0.5046,
+      "Précision": 0.0,
+      "Rappel": 0.0,
+      "F1": 0.0,
+      "Churn réel dans le top 20 %": 0.4878
+    },
+    {
+      "Modèle": "Régression logistique (optimisé)",
+      "ROC AUC (CV)": 0.7349,
+      "ROC AUC (test)": 0.7606,
+      "PR AUC (test)": 0.7255,
+      "Accuracy (test)": 0.6931,
+      "Précision": 0.6758,
+      "Rappel": 0.7312,
+      "F1": 0.7024,
+      "Churn réel dans le top 20 %": 0.7747
+    },
+    {
+      "Modèle": "Arbre de décision",
+      "ROC AUC (CV)": 0.7163,
+      "ROC AUC (test)": 0.7241,
+      "PR AUC (test)": 0.6583,
+      "Accuracy (test)": 0.6657,
+      "Précision": 0.6541,
+      "Rappel": 0.69,
+      "F1": 0.6715,
+      "Churn réel dans le top 20 %": 0.7085
+    },
+    {
+      "Modèle": "Forêt aléatoire (optimisé)",
+      "ROC AUC (CV)": 0.7334,
+      "ROC AUC (test)": 0.756,
+      "PR AUC (test)": 0.7181,
+      "Accuracy (test)": 0.6898,
+      "Précision": 0.6407,
+      "Rappel": 0.8513,
+      "F1": 0.7311,
+      "Churn réel dans le top 20 %": 0.7677
+    },
+    {
+      "Modèle": "XGBoost",
+      "ROC AUC (CV)": 0.7191,
+      "ROC AUC (test)": 0.7398,
+      "PR AUC (test)": 0.6995,
+      "Accuracy (test)": 0.6722,
+      "Précision": 0.6344,
+      "Rappel": 0.7983,
+      "F1": 0.707,
+      "Churn réel dans le top 20 %": 0.7329
+    },
+    {
+      "Modèle": "SVM (RBF)",
+      "ROC AUC (CV)": 0.716,
+      "ROC AUC (test)": 0.7494,
+      "PR AUC (test)": 0.6957,
+      "Accuracy (test)": 0.6745,
+      "Précision": 0.6196,
+      "Rappel": 0.8884,
+      "F1": 0.73,
+      "Churn réel dans le top 20 %": 0.7526
+    }
+  ]
+}
